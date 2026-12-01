@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "project_id": "urn:uuid:5b000c4f-6153-4f29-a5b3-9b0bd8f2a05a",
+  "kind": "checks-passed",
+  "profile": "production-prototype-v3",
+  "criteria_digest": "sha256:d024f393d2e36983302ac3e8938c61420e3f6935bcaa8ebc0135b9e549125ab3",
+  "previous_record_digest": "sha256:35dfa41cf24cfbec254708f52d80fb0d2e22d8d331cb72175ccf1ae1f608e9fc",
+  "corpus_digest": "sha256:942ea64b3bea1443407ada0af7566f7c1cefa821148a3917eea73f0fb8c57bba",
+  "workflow_revision": "efeb95152ea2fb78a2e6d9a106ca825f8cd64996",
+  "milestone_id": "W6-measurement-followups",
+  "git_commit": "a3707a6880a7496e01e7c177c63ad35152065536",
+  "git_tree": "f202f57d984bfeecb4a906d632607c6206e40290",
+  "build_digest": "sha256:86eaf26894fcddef9a0a74fb8b0eed38834b9e26e39a4dd8063595d64aa5f2e7",
+  "asserted_event_time_utc": "2026-12-01T22:48:20Z",
+  "scope": "Targeted pre-activation checks for a drafting and review policy correction. Guest-site acceptance of this image is pending.",
+  "checks": {
+    "policy": "prototype.scope.v3",
+    "protected_ci": "The exact sealed source passed the image build and 25 contract tests.",
+    "signed_corpus": "Verified the owner signature and all four active PostgreSQL passages before the targeted evaluation.",
+    "targeted_evaluation": "Four live-model questions with fresh MCP retrieval. Two measurement answers cited the project evidence. Two unsupported questions withheld all claims.",
+    "independent_readback": "The reviewer matched the outcomes and eight accounting rows. One qualified interpretation of anecdotal feedback goes beyond the direct observation.",
+    "packaged_rehearsal": "The production services and prior guest image were tested in an isolated deployment with synthetic mail and model transports. The test covered admission, a reviewer outage and same-database rollback.",
+    "fallback_commit": "26ea40ed048224e3d386d288dd410f6d5e5b5bef",
+    "fallback_image": "sha256:8d35e4a7f9062a15f360daea551ad2cbb3960114cac1a5c7eba52a2891e24987",
+    "prior_recovery_evidence": "830a8d1ba37fd8389344446679ef468bb2407e2b1759f8795b3af77b29fe5bb3",
+    "recovery_scope": "Off-host physical recovery was qualified on the prior image. The new release changes no database, admission, accounting or recovery code."
+  },
+  "evaluation": {
+    "policy": "prototype.scope.v2",
+    "evaluated_source": "5078a9dc587f49b7d17f171ef76a225b6e55a2dd",
+    "evaluated_corpus_sha256": "b859c9003b5df62d1b4de3ef4e2a6126553cc55e3d917393cf8904aa1cb27ced",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "dataset": "Original frozen 20-case paired run."
+  },
+  "artifacts": [
+    {
+      "name": "anonymous-evaluation-replay.json",
+      "sha256": "22076c36d9d12eeee538632107d453eddcfbef9d9dd293f3e269a2ec4db6b9a7"
+    },
+    {
+      "name": "release-proof.yml",
+      "sha256": "c218d5e77115e52b61231516d09aa03cd15475c12a8bded9c27ba9087ae0ccd8"
+    },
+    {
+      "name": "package-lock.json",
+      "sha256": "b1f561d72995cfff40c849e245d86bec8c3e1d224365d11f4e3d7d8186a50c2e"
+    },
+    {
+      "name": "draft-instructions.v2.txt",
+      "sha256": "2ef948a0c6705d8f23e57c0b6f20670747893291aee51606929545d62c9b4bbe"
+    },
+    {
+      "name": "review-instructions.v3.txt",
+      "sha256": "0d1815d2f50139ea9b6e6c42d9a651362c2742678cbda49f57ba7ae89385cc9b"
+    }
+  ]
+}
