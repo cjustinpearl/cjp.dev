@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "project_id": "urn:uuid:5b000c4f-6153-4f29-a5b3-9b0bd8f2a05a",
+  "kind": "checks-passed",
+  "milestone_id": "W6-held-qualification",
+  "profile": "production-prototype-v3",
+  "criteria_digest": "sha256:d024f393d2e36983302ac3e8938c61420e3f6935bcaa8ebc0135b9e549125ab3",
+  "previous_record_digest": "sha256:35dfa41cf24cfbec254708f52d80fb0d2e22d8d331cb72175ccf1ae1f608e9fc",
+  "git_commit": "26ea40ed048224e3d386d288dd410f6d5e5b5bef",
+  "git_tree": "12afbd2b2d9642e2e21dd3fd26e10158173dff44",
+  "build_digest": "sha256:8d35e4a7f9062a15f360daea551ad2cbb3960114cac1a5c7eba52a2891e24987",
+  "corpus_digest": "sha256:942ea64b3bea1443407ada0af7566f7c1cefa821148a3917eea73f0fb8c57bba",
+  "workflow_revision": "efeb95152ea2fb78a2e6d9a106ca825f8cd64996",
+  "asserted_event_time_utc": "2026-12-01T20:26:02Z",
+  "scope": "Pre-activation verification under the public guest hold. The release decision, external mailbox and paid Q&A acceptance, and personal acceptance follow separately.",
+  "checks": {
+    "protected_ci": {
+      "candidate_and_fallback": "passed",
+      "fallback_commit": "6ca531b9966f45187e5c36061fcc5a40265f6889",
+      "fallback_image": "sha256:531f1603bc1b99c206d4fb2bc126b946b85dbbbb09251411c3eda031a2b359fa"
+    },
+    "corpus": {
+      "owner_signature": "verified",
+      "active_passages": 4,
+      "original_passages_retained": 4,
+      "evidence_tool": "search_evidence",
+      "protocol": "2025-11-25",
+      "per_revision_probes": "Two distinct queries returned the exact revised E3 row. The control query returned the original E1 row."
+    },
+    "same_database_rollback": {
+      "sequence": [
+        "candidate",
+        "fallback",
+        "candidate"
+      ],
+      "services_per_switch": 3,
+      "application_table_digests_matched": 13,
+      "public_guest_http_status": 503,
+      "model_switches": "off"
+    },
+    "recovery": {
+      "method": "Orderly seal, encrypted physical base and WAL replay to a named checkpoint on a separate host.",
+      "restored_state": "quarantined",
+      "published_ports": 0,
+      "guest_database_login": "disabled",
+      "all_application_tables_matched": true
+    },
+    "independent_review": "Passed for the held release and off-host recovery to quarantine.",
+    "remaining": "External acceptance and guest serving after loss of the primary region have separate qualification requirements."
+  },
+  "evaluation": {
+    "policy": "prototype.scope.v2",
+    "evaluated_source": "5078a9dc587f49b7d17f171ef76a225b6e55a2dd",
+    "evaluated_corpus_sha256": "b859c9003b5df62d1b4de3ef4e2a6126553cc55e3d917393cf8904aa1cb27ced",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "dataset": "Original frozen 20-case paired run."
+  },
+  "artifacts": [
+    {
+      "name": "anonymous-evaluation-replay.json",
+      "sha256": "22076c36d9d12eeee538632107d453eddcfbef9d9dd293f3e269a2ec4db6b9a7"
+    },
+    {
+      "name": "release-proof.yml",
+      "sha256": "c218d5e77115e52b61231516d09aa03cd15475c12a8bded9c27ba9087ae0ccd8"
+    },
+    {
+      "name": "package-lock.json",
+      "sha256": "b1f561d72995cfff40c849e245d86bec8c3e1d224365d11f4e3d7d8186a50c2e"
+    },
+    {
+      "name": "draft-instructions.v1.txt",
+      "sha256": "5784dc8b49d85e93172468d05ff1b1a7242a9b0dfbea1f574353a9ed44ebc240"
+    },
+    {
+      "name": "review-instructions.v2.txt",
+      "sha256": "67df75a5b1003c74187da24ddf5f36699ad036839a4d9f323356f653f3bf064f"
+    }
+  ]
+}
