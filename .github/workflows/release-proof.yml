@@ -1,0 +1,89 @@
+name: Sign a reviewed public release record
+on:
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: Milestone already authorized for this exact record
+        type: choice
+        options: [checks-passed, deployed]
+        required: true
+      sha256:
+        description: Owner-reviewed SHA-256 of the public record bytes
+        required: true
+        type: string
+permissions: {}
+jobs:
+  sign:
+    if: github.repository == 'cjustinpearl/cjp.dev' && github.ref == 'refs/heads/main' && github.ref_protected
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify reviewed bytes on protected main
+        env:
+          KIND: ${{ inputs.kind }}
+          EXPECTED: ${{ inputs.sha256 }}
+        run: |
+          set -euo pipefail
+          case "$KIND" in checks-passed|deployed) ;; *) exit 1 ;; esac
+          [[ "$EXPECTED" =~ ^[a-f0-9]{64}$ ]]
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          src="docs/release-records/$KIND/$EXPECTED.json"
+          test -f "$src"
+          test ! -L "$src"
+          test "$(sha256sum "$src" | cut -d ' ' -f 1)" = "$EXPECTED"
+          jq -e --arg kind "$KIND" '
+            .schema_version == 1 and .kind == $kind and
+            .project_id == "urn:uuid:5b000c4f-6153-4f29-a5b3-9b0bd8f2a05a" and
+            (.git_commit | test("^[a-f0-9]{40}$")) and
+            (.build_digest | test("^sha256:[a-f0-9]{64}$")) and
+            (.criteria_digest | test("^sha256:[a-f0-9]{64}$")) and
+            (.previous_record_digest | test("^sha256:[a-f0-9]{64}$")) and
+            (.corpus_digest == "sha256:942ea64b3bea1443407ada0af7566f7c1cefa821148a3917eea73f0fb8c57bba") and
+            (.asserted_event_time_utc | fromdateiso8601 > 0) and
+            (.artifacts | type == "array" and length > 0 and all(.[]; .sha256 | test("^[a-f0-9]{64}$")))
+          ' "$src"
+          workflow_revision=$(git log -1 --format=%H -- .github/workflows/release-proof.yml)
+          test -n "$workflow_revision"
+          test "$(jq -r .workflow_revision "$src")" = "$workflow_revision"
+          parent=$(jq -r .previous_record_digest "$src")
+          if [[ "$KIND" == checks-passed ]]; then
+            test "$parent" = 'sha256:35dfa41cf24cfbec254708f52d80fb0d2e22d8d331cb72175ccf1ae1f608e9fc'
+          else
+            digest=${parent#sha256:}
+            checked="docs/release-records/checks-passed/$digest.json"
+            test -f "$checked"
+            test ! -L "$checked"
+            test "$(sha256sum "$checked" | cut -d ' ' -f 1)" = "$digest"
+            jq -e --slurpfile checked "$checked" '
+              $checked[0].kind == "checks-passed" and
+              .git_commit == $checked[0].git_commit and .build_digest == $checked[0].build_digest and
+              .corpus_digest == $checked[0].corpus_digest and .criteria_digest == $checked[0].criteria_digest
+            ' "$src"
+          fi
+          mkdir verified
+          cp "$src" "verified/$KIND.json"
+      - name: Sign and verify using the pinned GitHub Actions identity
+        env:
+          KIND: ${{ inputs.kind }}
+        run: |
+          set -euo pipefail
+          bin="$RUNNER_TEMP/cjp-cosign"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --output "$bin" https://github.com/sigstore/cosign/releases/download/v3.1.4/cosign-linux-amd64
+          echo "424e2c97d0b45fd7a6b608a87f090f35633f4c23ece5f092d48bba11aaf4bbfa  $bin" | sha256sum -c -
+          chmod 0500 "$bin"
+          record="verified/$KIND.json"
+          bundle="verified/$KIND.sigstore.json"
+          "$bin" sign-blob --yes --oidc-provider=github-actions --bundle "$bundle" "$record"
+          "$bin" verify-blob --use-signed-timestamps --bundle "$bundle" --certificate-identity "https://github.com/cjustinpearl/cjp.dev/.github/workflows/release-proof.yml@refs/heads/main" --certificate-oidc-issuer https://token.actions.githubusercontent.com "$record"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: signed-${{ inputs.kind }}-${{ inputs.sha256 }}
+          path: verified/
+          if-no-files-found: error
