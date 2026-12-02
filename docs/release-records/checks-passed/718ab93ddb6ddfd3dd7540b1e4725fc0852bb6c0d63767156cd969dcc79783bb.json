@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "project_id": "urn:uuid:5b000c4f-6153-4f29-a5b3-9b0bd8f2a05a",
+  "kind": "checks-passed",
+  "profile": "production-prototype-v3",
+  "criteria_digest": "sha256:d024f393d2e36983302ac3e8938c61420e3f6935bcaa8ebc0135b9e549125ab3",
+  "previous_record_digest": "sha256:35dfa41cf24cfbec254708f52d80fb0d2e22d8d331cb72175ccf1ae1f608e9fc",
+  "corpus_digest": "sha256:942ea64b3bea1443407ada0af7566f7c1cefa821148a3917eea73f0fb8c57bba",
+  "workflow_revision": "efeb95152ea2fb78a2e6d9a106ca825f8cd64996",
+  "milestone_id": "W6-guest-controls",
+  "git_commit": "d35751f421d4233cefbc79746d51c81a49f4d35c",
+  "git_tree": "e6a5de3d394f50cc47286550b313f8f908d8c163",
+  "build_digest": "sha256:2f934202091ae0ec801287fff988a00a5c184fac92cb52ae2a7f08bb136ab900",
+  "asserted_event_time_utc": "2026-12-02T05:08:28Z",
+  "scope": "Presentation-only update to reference links and form spacing.",
+  "checks": {
+    "policy": "prototype.scope.v3",
+    "protected_ci": "The protected production image passed 25 contract tests. Independent review verified the source changes and image archive.",
+    "guest_interface": "At 320, 390 and 1280 pixels the three guest references opened in separate tabs, preserved the typed question and inspector, and had no opener. The sign-in controls had a vertical gap and the tested buttons measured at least 44 CSS pixels high. Public evidence references opened separately.",
+    "fallback_commit": "e0dfe3f843f124f73f4e4d95392b3d1b0aae20f1",
+    "fallback_image": "sha256:2c28e19fc43e97b98111587dfc3c5d8ff1300c19105400e0f558b54f4e472478",
+    "prior_recovery_evidence": "55228937c5a60ce30429c6d948c88735eb49d531708e1da3dee6556725792d00",
+    "recovery_scope": "This change inherits the previous Q&A, ingress, recovery and rollback qualification. The focused check used a synthetic session."
+  },
+  "evaluation": {
+    "policy": "prototype.scope.v2",
+    "evaluated_source": "5078a9dc587f49b7d17f171ef76a225b6e55a2dd",
+    "evaluated_corpus_sha256": "b859c9003b5df62d1b4de3ef4e2a6126553cc55e3d917393cf8904aa1cb27ced",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "dataset": "Original frozen 20-case paired run."
+  },
+  "artifacts": [
+    {
+      "name": "anonymous-evaluation-replay.json",
+      "sha256": "22076c36d9d12eeee538632107d453eddcfbef9d9dd293f3e269a2ec4db6b9a7"
+    },
+    {
+      "name": "release-proof.yml",
+      "sha256": "c218d5e77115e52b61231516d09aa03cd15475c12a8bded9c27ba9087ae0ccd8"
+    },
+    {
+      "name": "package-lock.json",
+      "sha256": "b1f561d72995cfff40c849e245d86bec8c3e1d224365d11f4e3d7d8186a50c2e"
+    },
+    {
+      "name": "draft-instructions.v2.txt",
+      "sha256": "2ef948a0c6705d8f23e57c0b6f20670747893291aee51606929545d62c9b4bbe"
+    },
+    {
+      "name": "review-instructions.v3.txt",
+      "sha256": "0d1815d2f50139ea9b6e6c42d9a651362c2742678cbda49f57ba7ae89385cc9b"
+    },
+    {
+      "name": "guest-ingress.caddy",
+      "sha256": "1037023b916b624a9118c7ca42a6b67bc6763c125e620d96c0d10f3294d22456"
+    }
+  ]
+}
