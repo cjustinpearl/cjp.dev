@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "project_id": "urn:uuid:5b000c4f-6153-4f29-a5b3-9b0bd8f2a05a",
+  "kind": "checks-passed",
+  "profile": "production-prototype-v3",
+  "criteria_digest": "sha256:d024f393d2e36983302ac3e8938c61420e3f6935bcaa8ebc0135b9e549125ab3",
+  "previous_record_digest": "sha256:35dfa41cf24cfbec254708f52d80fb0d2e22d8d331cb72175ccf1ae1f608e9fc",
+  "corpus_digest": "sha256:942ea64b3bea1443407ada0af7566f7c1cefa821148a3917eea73f0fb8c57bba",
+  "workflow_revision": "efeb95152ea2fb78a2e6d9a106ca825f8cd64996",
+  "milestone_id": "W6-guest-invitation-domains",
+  "git_commit": "4885eaa693deea14d56a78c3a5a945bdd017dbd6",
+  "git_tree": "24fe0ae7fdc0a1b058a4d1dcd9d4839938a03512",
+  "build_digest": "sha256:8f4649323a87cba2d68ef27c2db8a77cce3027ad37109ceab737113df4a18f1f",
+  "asserted_event_time_utc": "2026-12-17T14:48:01Z",
+  "scope": "Exact-domain eligibility, mailbox verification and guest service through January 31, 2027 Central, subject to existing usage limits.",
+  "checks": {
+    "policy": "prototype.scope.v3",
+    "protected_ci": "The exact protected merge passed the contract suite and the default-closed image check. The downloaded archive, Git tree and OCI identity were verified.",
+    "guest_interface": "Two-domain local PostgreSQL tests with synthetic mail checked independent grants, one-time redemption, denied subdomains and plus aliases, removal, expiry, revocation, spending continuity and mail throttling.",
+    "fallback_commit": "5b3e7ec4dcf2827b1aab358d428289059663d65f",
+    "fallback_image": "sha256:8c67287f7d77455a51e5bd30aec6055274292cdc187ac78e01b0bb90b44fc57b",
+    "prior_recovery_evidence": "824db5de6aa6d1762be748302f6c72bcafe0014b98354c4e4e2ceaab95890959",
+    "recovery_scope": "The invitation rule now consults a private operator-owned table. Existing grants, spending controls, signed corpus and recovery operator are unchanged. This record covers build checks before activation."
+  },
+  "evaluation": {
+    "policy": "prototype.scope.v2",
+    "evaluated_source": "5078a9dc587f49b7d17f171ef76a225b6e55a2dd",
+    "evaluated_corpus_sha256": "b859c9003b5df62d1b4de3ef4e2a6126553cc55e3d917393cf8904aa1cb27ced",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "dataset": "Original frozen 20-case paired run."
+  },
+  "artifacts": [
+    {
+      "name": "anonymous-evaluation-replay.json",
+      "sha256": "22076c36d9d12eeee538632107d453eddcfbef9d9dd293f3e269a2ec4db6b9a7"
+    },
+    {
+      "name": "release-proof.yml",
+      "sha256": "c218d5e77115e52b61231516d09aa03cd15475c12a8bded9c27ba9087ae0ccd8"
+    },
+    {
+      "name": "package-lock.json",
+      "sha256": "b1f561d72995cfff40c849e245d86bec8c3e1d224365d11f4e3d7d8186a50c2e"
+    },
+    {
+      "name": "draft-instructions.v2.txt",
+      "sha256": "2ef948a0c6705d8f23e57c0b6f20670747893291aee51606929545d62c9b4bbe"
+    },
+    {
+      "name": "review-instructions.v3.txt",
+      "sha256": "0d1815d2f50139ea9b6e6c42d9a651362c2742678cbda49f57ba7ae89385cc9b"
+    },
+    {
+      "name": "guest-ingress.caddy",
+      "sha256": "1037023b916b624a9118c7ca42a6b67bc6763c125e620d96c0d10f3294d22456"
+    },
+    {
+      "name": "005-mailbox-invitations.sql",
+      "sha256": "9a142e37d2391f89ef2d57c44772c31a61be5a623353c4b2ec30349495ad15f8"
+    },
+    {
+      "name": "apps/web/src/app.html",
+      "sha256": "b48ec46fbe64d5ec1731672e7bbc5d151a61b3ed2f351547ac9c025769fab0ed"
+    },
+    {
+      "name": "apps/web/static/appearance.css",
+      "sha256": "ac9c5cd3550f226108e4bd312b15e2f0aa1dc7604b6237b2c464c228b1d2bb45"
+    },
+    {
+      "name": "apps/web/static/appearance.js",
+      "sha256": "f74000d59d2e9caa4418b5c048a3ec268acfbdb9066c9e4b05cfcca8a58354ad"
+    },
+    {
+      "name": "006-invitation-domains.sql",
+      "sha256": "c9603e77bdb10c8f9dc0e0feb7e8fa6d06536ff9f72ab6bb32ecbf1fea650cbe"
+    },
+    {
+      "name": "ops/deploy/production.mjs",
+      "sha256": "a74f3c187482a395ee59e62e2f7a5bec1a4f6bdade1e96ec1ae6197550421058"
+    },
+    {
+      "name": "ops/deploy/bootstrap-production.mjs",
+      "sha256": "3bdd82ba42ed794dceee2c763fc8907a32f0ca2a9dfd7eafc55331cbf710c258"
+    },
+    {
+      "name": "evals/individual-access/run.mjs",
+      "sha256": "43f7c3b7bee26812fab703dcd1c2c265b9222c2af82b279d45c70e5f254c6b33"
+    },
+    {
+      "name": "packages/contracts/fixtures/deployed-runtime.test.mjs",
+      "sha256": "fca964e3966089c2bdf97b18f56ce77a728f86ad975535a07c0dd42f44f13b4d"
+    }
+  ]
+}
